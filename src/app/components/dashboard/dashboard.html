@@ -1,0 +1,95 @@
+<div class="dashboard">
+    <div class="dashboard__stats-grid">
+        <div class="dashboard__stat-card dashboard__stat-card--primary">
+            <p class="dashboard__stat-label dashboard__stat-label--light">Total Salas</p>
+            <p class="dashboard__stat-value dashboard__stat-value--large">{{ totalSalas() }}</p>
+        </div>
+
+        <div class="dashboard__stat-card dashboard__stat-card--neutral">
+            <i class="fas fa-thermometer-half dashboard__stat-icon dashboard__stat-icon--purple"></i>
+            <div class="dashboard__stat-content">
+                <p class="dashboard__stat-label">AVG Temp Promedio</p>
+                <p class="dashboard__stat-value dashboard__stat-value--medium">{{ avgTemperatura() }}°C</p>
+            </div>
+        </div>
+
+        <div class="dashboard__stat-card dashboard__stat-card--neutral">
+            <i class="fas fa-tint dashboard__stat-icon dashboard__stat-icon--cyan"></i>
+            <div class="dashboard__stat-content">
+                <p class="dashboard__stat-label">AVG Humedad Promedio</p>
+                <p class="dashboard__stat-value dashboard__stat-value--medium">{{ avgHumedad() }}%</p>
+            </div>
+        </div>
+
+        <div class="dashboard__stat-card dashboard__stat-card--alert">
+            <i class="fas fa-exclamation-triangle dashboard__stat-icon dashboard__stat-icon--red"></i>
+            <div class="dashboard__stat-content">
+                <p class="dashboard__stat-label dashboard__stat-label--alert">Alertas Activas</p>
+                <p class="dashboard__stat-value dashboard__stat-value--medium dashboard__stat-value--alert">{{ totalAlertas() }}</p>
+            </div>
+        </div>
+    </div>
+
+<!-- Sección de Gráficas en Tiempo Real -->
+<div class="dashboard__charts-grid">
+    
+    <!-- Gráfica de Temperatura Comparativa -->
+    <div class="dashboard__chart-card">
+        <div class="dashboard__chart-header">
+            <div>
+                <h3 class="dashboard__chart-title">Comparativa de Temperatura</h3>
+                <p class="dashboard__chart-subtitle">Temperatura por sala en tiempo real</p>
+            </div>
+            <div class="dashboard__chart-icon dashboard__chart-icon--purple">
+                <i class="fas fa-chart-line dashboard__chart-icon-symbol"></i>
+            </div>
+        </div>
+
+        <!-- Contenedor de la gráfica -->
+        <div class="dashboard__chart-canvas">
+            <canvas baseChart
+                    [data]="lineChartData"
+                    [options]="lineChartOptions"
+                    [type]="'line'">
+            </canvas>
+        </div>
+    </div>
+
+    <!-- Gráfica de Humedad Comparativa -->
+    <div class="dashboard__chart-card">
+        <div class="dashboard__chart-header">
+            <div>
+                <h3 class="dashboard__chart-title">Comparativa de Humedad</h3>
+                <p class="dashboard__chart-subtitle">Humedad relativa por sala en tiempo real</p>
+            </div>
+            <div class="dashboard__chart-icon dashboard__chart-icon--cyan">
+                <i class="fas fa-droplet dashboard__chart-icon-symbol"></i>
+            </div>
+        </div>
+
+        <div class="dashboard__chart-canvas">
+            <canvas baseChart
+                    [data]="humidityChartData"
+                    [options]="lineChartOptions"
+                    [type]="'line'">
+            </canvas>
+        </div>
+    </div>
+</div>
+
+<!-- Sección de Mensajes del Sistema / Notificaciones Rápidas -->
+<div class="dashboard__status-banner">
+    <div class="dashboard__status-content">
+        <div class="dashboard__status-icon">
+            <i class="fas fa-info-circle dashboard__status-icon-symbol"></i>
+        </div>
+        <div>
+            <p class="dashboard__status-title">Estado del Sistema</p>
+            <p class="dashboard__status-text">Todos los actuadores están operando en modo automático según la estrategia.</p>
+        </div>
+    </div>
+    <button class="dashboard__status-button">
+        Ver Logs
+    </button>
+</div>
+</div>

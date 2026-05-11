@@ -1,0 +1,88 @@
+<div class="salas">
+  <!-- Cabecera y Buscador -->
+  <div class="salas__header">
+    <div>
+      <h2 class="salas__title">Galería de Salas</h2>
+      <p class="salas__subtitle">Monitoreo individual por tipo de material</p>
+    </div>
+
+    <!-- Barra de Búsqueda más grande -->
+    <div class="salas__search">
+      <i class="fas fa-search salas__search-icon"></i>
+      <input type="text" 
+             placeholder="Buscar sala o material..." 
+             class="salas__search-input"
+             [value]="searchTerm()"
+             (input)="setSearchTerm($any($event.target).value)">
+    </div>
+  </div>
+
+  <!-- Listado de Salas en Grid (2 columnas para que crezcan) -->
+  <div class="salas__grid">
+    
+    <!-- Tarjetas dinámicas basadas en el arreglo de salas -->
+    <div *ngFor="let sala of salas()" 
+         class="salas__card" 
+         [ngClass]="getEstadoDinamico(sala) === 'critico' ? 'salas__card--critical' : 'salas__card--stable'">
+      
+      <!-- Badge de Alertas (esquina superior derecha) -->
+      <div *ngIf="sala.alertas > 0" class="salas__alert-badge">
+        {{ sala.alertas }}
+      </div>
+      
+      <!-- Barra crítica (solo si estado es crítico) -->
+      <div *ngIf="getEstadoDinamico(sala) === 'critico'" class="salas__critical-bar"></div>
+      
+      <div class="salas__card-body">
+        <div class="salas__card-top">
+          <div class="salas__room-info">
+            <div class="salas__room-icon" 
+                 [ngClass]="getEstadoDinamico(sala) === 'critico' ? 'salas__room-icon--critical' : 'salas__room-icon--gold'">
+              <i class="fas" [ngClass]="'fa-' + sala.icon" class="salas__room-icon-symbol"></i>
+            </div>
+            <div>
+              <h3 class="salas__room-title">{{ sala.nombre }}</h3>
+              <span class="salas__room-material">Material: {{ sala.material }}</span>
+            </div>
+          </div>
+          <span class="salas__badge" 
+                [ngClass]="getEstadoDinamico(sala) === 'critico' ? 'salas__badge--critical' : 'salas__badge--stable'">
+            {{ getEstadoDinamico(sala) === 'critico' ? 'Crítico' : 'Estable' }}
+          </span>
+        </div>
+
+        <!-- Indicadores de Sensores más grandes -->
+        <div class="salas__metrics-grid">
+          <div class="salas__metric-card" 
+               [ngClass]="getEstadoDinamico(sala) === 'critico' ? 'salas__metric-card--critical' : 'salas__metric-card--neutral'">
+            <i class="fas fa-thermometer-half salas__metric-icon salas__metric-icon--purple"></i>
+            <div>
+              <p class="salas__metric-label">Temperatura</p>
+              <p class="salas__metric-value">{{ sala.temperatura }}°C</p>
+            </div>
+          </div>
+          <div class="salas__metric-card" 
+               [ngClass]="getEstadoDinamico(sala) === 'critico' ? 'salas__metric-card--critical' : 'salas__metric-card--neutral'">
+            <i class="fas fa-tint salas__metric-icon salas__metric-icon--cyan"></i>
+            <div>
+              <p class="salas__metric-label">Humedad</p>
+              <p class="salas__metric-value">{{ sala.humedad }}%</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Footer dinámico basado en estado -->
+      <div *ngIf="getEstadoDinamico(sala) === 'estable'" class="salas__card-footer salas__card-footer--stable">
+        <span class="salas__room-id">ID: monart-sala-{{ sala.id }}</span>
+        <button class="salas__report-button" [routerLink]="['/salas/detalle', sala.id]">Ver en tiempo real</button>
+      </div>
+      
+      <div *ngIf="getEstadoDinamico(sala) === 'critico'" class="salas__critical-footer">
+        <span class="salas__critical-action">{{ sala.mensaje }}</span>
+        <button class="salas__report-button salas__report-button--critical" [routerLink]="['/salas/detalle', sala.id]">Ver en tiempo real</button>
+      </div>
+    </div>
+
+  </div>
+</div>

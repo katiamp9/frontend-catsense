@@ -1,0 +1,436 @@
+/* Salas layout */
+.salas {
+	display: flex;
+	flex-direction: column;
+	gap: 2.5rem;
+}
+
+.salas__header {
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+	gap: 1.5rem;
+}
+
+.salas__title {
+	margin: 0;
+	color: #1e293b;
+	font-size: 1.875rem;
+	line-height: 2.25rem;
+	font-weight: 900;
+	letter-spacing: -0.025em;
+}
+
+.salas__subtitle {
+	margin: 0.25rem 0 0;
+	color: #64748b;
+	font-size: 1rem;
+	font-weight: 500;
+}
+
+.salas__search {
+	position: relative;
+	width: 100%;
+}
+
+.salas__search-icon {
+	position: absolute;
+	left: 1.25rem;
+	top: 50%;
+	transform: translateY(-50%);
+	color: #94a3b8;
+	font-size: 1.125rem;
+}
+
+.salas__search-input {
+	width: 100%;
+	border: 1px solid #e6dfcf;
+	border-radius: 1.5rem;
+	background: #ffffff;
+	padding: 1rem 1.5rem 1rem 3.5rem;
+	box-shadow: 0 1px 3px rgba(15, 23, 42, 0.08);
+	color: #1e293b;
+	font-size: 1rem;
+	transition: border-color 150ms ease, box-shadow 150ms ease;
+}
+
+.salas__search-input:focus {
+	outline: none;
+	border-color: #6b4f14;
+	box-shadow: 0 0 0 3px rgba(107, 79, 20, 0.12);
+}
+
+.salas__grid {
+	display: grid;
+	grid-template-columns: repeat(1, minmax(0, 1fr));
+	gap: 2.5rem;
+}
+
+.salas__card {
+	position: relative;
+	overflow: hidden;
+	background: #ffffff;
+	border-radius: 2.5rem;
+	transition: transform 150ms ease, box-shadow 150ms ease;
+}
+
+.salas__card:hover {
+	transform: translateY(-2px);
+}
+
+.salas__card--stable {
+	border: 1px solid #e6dfcf;
+}
+
+.salas__card--stable:hover {
+	box-shadow: 0 20px 35px rgba(15, 23, 42, 0.12);
+}
+
+.salas__card--critical {
+	border: 2px solid #fee2e2;
+	box-shadow: 0 12px 30px rgba(254, 226, 226, 0.65);
+}
+
+.salas__critical-bar {
+	position: absolute;
+	inset: 0 auto auto 0;
+	width: 100%;
+	height: 0.375rem;
+	background: #ef4444;
+}
+
+.salas__card-body {
+	padding: 2.5rem;
+}
+
+.salas__card-top {
+	display: flex;
+	align-items: flex-start;
+	justify-content: space-between;
+	gap: 1rem;
+	margin-bottom: 2rem;
+}
+
+.salas__room-info {
+	display: flex;
+	align-items: center;
+	gap: 1.25rem;
+}
+
+.salas__room-icon {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 4rem;
+	height: 4rem;
+	border-radius: 1.2rem;
+}
+
+.salas__room-icon--gold {
+	background: #f8f5ee;
+	color: #6b4f14;
+}
+
+.salas__room-icon--critical {
+	background: #fef2f2;
+	color: #991b1b;
+}
+
+.salas__room-icon-symbol {
+	font-size: 1.875rem;
+}
+
+.salas__room-title {
+	margin: 0;
+	color: #1e293b;
+	font-size: 1.5rem;
+	line-height: 2rem;
+	font-weight: 700;
+	letter-spacing: -0.025em;
+}
+
+.salas__room-material {
+	display: block;
+	margin-top: 0.25rem;
+	color: #94a3b8;
+	font-size: 0.75rem;
+	font-weight: 900;
+	text-transform: uppercase;
+	letter-spacing: 0.15em;
+}
+
+.salas__badge {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	border-radius: 9999px;
+	padding: 0.375rem 1rem;
+	font-size: 0.75rem;
+	font-weight: 900;
+	text-transform: uppercase;
+	letter-spacing: 0.1em;
+}
+
+.salas__badge--stable {
+	background: #dcfce7;
+	color: #166534;
+}
+
+.salas__badge--critical {
+	background: #991b1b;
+	color: #ffffff;
+	animation: salasPulse 1.8s ease-in-out infinite;
+}
+
+.salas__metrics-grid {
+	display: grid;
+	grid-template-columns: repeat(1, minmax(0, 1fr));
+	gap: 1.5rem;
+	margin-top: 2.5rem;
+}
+
+.salas__metric-card {
+	display: flex;
+	align-items: center;
+	gap: 1.25rem;
+	padding: 1.5rem;
+	border-radius: 1.5rem;
+	border: 1px solid #e2e8f0;
+}
+
+.salas__metric-card--neutral {
+	background: rgba(248, 250, 252, 0.8);
+}
+
+.salas__metric-card--critical {
+	background: rgba(254, 242, 242, 0.5);
+	border-color: #fee2e2;
+}
+
+.salas__metric-icon {
+	font-size: 1.5rem;
+}
+
+.salas__metric-icon--purple {
+	color: #6d28d9;
+}
+
+.salas__metric-icon--cyan {
+	color: #155e75;
+}
+
+.salas__metric-icon--orange {
+	color: #ea580c;
+}
+
+.salas__metric-icon--pink {
+	color: #be185d;
+}
+
+.salas__metric-label {
+	margin: 0;
+	color: #94a3b8;
+	font-size: 0.625rem;
+	font-weight: 700;
+	text-transform: uppercase;
+	letter-spacing: 0.15em;
+}
+
+.salas__metric-value {
+	margin: 0.25rem 0 0;
+	color: #334155;
+	font-size: 1.875rem;
+	line-height: 2.25rem;
+	font-weight: 900;
+}
+
+.salas__metric-value--critical {
+	color: #991b1b;
+}
+
+.salas__card-footer {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 1rem;
+	padding: 1.25rem 2.5rem;
+}
+
+.salas__card-footer--stable {
+	background: rgba(248, 245, 238, 0.5);
+	border-top: 1px solid #f8fafc;
+}
+
+.salas__room-id {
+	color: #cbd5e1;
+	font-size: 0.75rem;
+	font-weight: 700;
+	font-style: italic;
+	letter-spacing: -0.025em;
+}
+
+.salas__report-button {
+	border: 0;
+	background: transparent;
+	color: #6b4f14;
+	font-size: 0.875rem;
+	font-weight: 900;
+	text-transform: uppercase;
+	letter-spacing: 0.15em;
+	cursor: pointer;
+	text-decoration: none;
+}
+
+.salas__report-button:hover {
+	text-decoration: underline;
+	text-decoration-thickness: 2px;
+}
+
+.salas__report-button--critical {
+	color: #7f1d1d;
+	text-decoration: none;
+	padding: 0.5rem 1rem;
+	border-radius: 9999px;
+	border: 1px solid #ffffff;
+	background: #ffffff;
+	transition: background-color 150ms ease, border-color 150ms ease;
+}
+
+.salas__report-button--critical:hover {
+	background: #fee2e2;
+	border-color: #fee2e2;
+	text-decoration: none;
+}
+
+.salas__critical-footer {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 1rem;
+	padding: 1.25rem 2.5rem;
+	background: #991b1b;
+	color: #ffffff;
+}
+
+.salas__critical-action {
+	font-size: 0.75rem;
+	font-weight: 900;
+	text-transform: uppercase;
+	letter-spacing: 0.2em;
+}
+
+.salas__critical-arrow {
+	transition: transform 150ms ease;
+}
+
+.salas__card--critical:hover .salas__critical-arrow {
+	transform: translateX(0.5rem);
+}
+
+@keyframes salasPulse {
+	0%,
+	100% {
+		opacity: 1;
+	}
+
+	50% {
+		opacity: 0.82;
+	}
+}
+
+/* Badge de Alertas (estilo WhatsApp) */
+.salas__alert-badge {
+	position: absolute;
+	top: 1.5rem;
+	right: 1.5rem;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 2rem;
+	height: 2rem;
+	background: #ef4444;
+	color: #ffffff;
+	border-radius: 50%;
+	font-size: 0.875rem;
+	font-weight: 700;
+	box-shadow: 0 4px 12px rgba(239, 68, 68, 0.4);
+	z-index: 10;
+	animation: alertBadgePulse 2s ease-in-out infinite;
+}
+
+@keyframes alertBadgePulse {
+	0%,
+	100% {
+		transform: scale(1);
+		box-shadow: 0 4px 12px rgba(239, 68, 68, 0.4);
+	}
+
+	50% {
+		transform: scale(1.08);
+		box-shadow: 0 6px 20px rgba(239, 68, 68, 0.6);
+	}
+}
+
+@media (min-width: 768px) {
+	.salas__header {
+		flex-direction: row;
+		align-items: center;
+	}
+
+	.salas__search {
+		max-width: 450px;
+	}
+}
+
+@media (min-width: 1024px) {
+	.salas__grid {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+}
+
+@media (max-width: 767px) {
+	.salas__card-body,
+	.salas__card-footer,
+	.salas__critical-footer {
+		padding-left: 1.25rem;
+		padding-right: 1.25rem;
+	}
+
+	.salas__card-top {
+		flex-direction: column;
+		align-items: flex-start;
+	}
+
+	.salas__room-title {
+		font-size: 1.25rem;
+		line-height: 1.75rem;
+	}
+
+	.salas__room-info {
+		gap: 0.875rem;
+	}
+
+	.salas__room-icon {
+		width: 3.5rem;
+		height: 3.5rem;
+	}
+
+	.salas__metrics-grid {
+		gap: 1rem;
+	}
+
+	.salas__metric-card {
+		padding: 1rem;
+	}
+
+	.salas__metric-value {
+		font-size: 1.5rem;
+		line-height: 2rem;
+	}
+
+	.salas__card-footer,
+	.salas__critical-footer {
+		flex-direction: column;
+		align-items: flex-start;
+	}
+}

@@ -1,0 +1,24 @@
+.detalle-sala__chart-canvas {
+  width: 100%;
+  height: 240px;
+}
+
+.detalle-sala__status-dot {
+  width: 0.625rem;
+  height: 0.625rem;
+  border-radius: 9999px;
+  animation: detalleSalaPulse 1.4s ease-in-out infinite;
+}
+
+@keyframes detalleSalaPulse {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+
+  50% {
+    transform: scale(0.85);
+    opacity: 0.72;
+  }
+}

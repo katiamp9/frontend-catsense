@@ -1,1 +1,22 @@
 /* You can add global styles to this file, and also import other style files */
+@import "tailwindcss";
+
+@theme {
+  /* Colores Catsense sacados de tu diseño */
+  --color-catsense-gold: #A07B1E;
+  --color-catsense-beige: #F8F5EE;
+  --color-catsense-border: #E6DFCF;
+  
+  /* Fuentes elegantes para museo */
+  --font-sans: "Inter", "Segoe UI", sans-serif;
+}
+
+/* Tus estilos personalizados que hicimos antes */
+:root {
+    --catsense-beige: var(--color-catsense-beige);
+    --catsense-gold: var(--color-catsense-gold);
+}
+
+.sidebar {
+    @apply bg-white border-r border-[--color-catsense-border] w-20 flex flex-col items-center py-6 shadow-sm;
+}
